@@ -25,6 +25,9 @@ on:
         required: false
         default: false
     secrets:
+      readonly_github_token:
+        required: false
+      # Deprecated: superseded by readonly_github_token.
       go_github_username:
         required: false
       go_github_token:
@@ -53,7 +56,7 @@ jobs:
           region: ${{ inputs.region }}
           repository_name: ${{ inputs.repository_name }}
           gcp_project_id: ${{ inputs.gcp_project_id }}
-          build_args: --build-arg GO_GITHUB_USERNAME=${{ secrets.go_github_username }} --build-arg GO_GITHUB_TOKEN=${{ secrets.go_github_token }}
+          build_args: --build-arg READONLY_GITHUB_TOKEN=${{ secrets.readonly_github_token || secrets.go_github_token }} --build-arg GO_GITHUB_USERNAME=${{ secrets.go_github_username || 'x-access-token' }} --build-arg GO_GITHUB_TOKEN=${{ secrets.readonly_github_token || secrets.go_github_token }}
       - name: Release on GitHub
         uses: martoc/action-release@v0
         if: ${{ github.event_name != 'pull_request' }}
