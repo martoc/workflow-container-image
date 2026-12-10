@@ -58,8 +58,9 @@ Builds and pushes container images to AWS Elastic Container Registry (ECR).
 
 **Optional Secrets:**
 
-- `go_github_username` - GitHub username for Go private modules
-- `go_github_token` - GitHub token for Go private modules
+- `readonly_github_token` - Read-only GitHub token for Go private modules
+- `go_github_username` - Deprecated; no username is needed with a token
+- `go_github_token` - Deprecated; used only when `readonly_github_token` is absent
 
 **Example:**
 
@@ -104,8 +105,9 @@ Builds and pushes container images to GCP Artifact Registry.
 
 **Optional Secrets:**
 
-- `go_github_username` - GitHub username for Go private modules
-- `go_github_token` - GitHub token for Go private modules
+- `readonly_github_token` - Read-only GitHub token for Go private modules
+- `go_github_username` - Deprecated; no username is needed with a token
+- `go_github_token` - Deprecated; used only when `readonly_github_token` is absent
 
 **Example:**
 
